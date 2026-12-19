@@ -1,0 +1,258 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    height: 100%;
+    background: var(--bg);
+    overscroll-behavior-y: none;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--label);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea,
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+
+  /* Native date/time controls should not blow out the layout. */
+  input[type='date'],
+  input[type='time'],
+  input[type='month'] {
+    min-width: 0;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator,
+  input[type='month']::-webkit-calendar-picker-indicator {
+    filter: invert(0.55);
+    cursor: pointer;
+  }
+
+  [data-theme='light'] input[type='date']::-webkit-calendar-picker-indicator,
+  [data-theme='light'] input[type='time']::-webkit-calendar-picker-indicator,
+  [data-theme='light'] input[type='month']::-webkit-calendar-picker-indicator {
+    filter: none;
+  }
+}
+
+@layer components {
+  .tnum {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings:
+      'tnum' 1,
+      'lnum' 1;
+  }
+
+  .glass {
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .glass-header {
+    background: var(--header-glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .surface {
+    background: var(--surface);
+    border: 1px solid var(--separator);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--separator);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--separator);
+  }
+
+  .inset-list {
+    overflow: hidden;
+    border-radius: var(--radius-card-sm);
+    background: var(--surface);
+    border: 1px solid var(--separator);
+  }
+
+  .inset-list > * + * {
+    border-top: 1px solid var(--separator);
+  }
+
+  .pressable {
+    transition:
+      transform 160ms var(--ease-ios),
+      background-color 160ms var(--ease-ios),
+      opacity 160ms var(--ease-ios);
+  }
+
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
+  .pressable-sm:active {
+    transform: scale(0.985);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-top {
+    padding-top: var(--safe-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    min-height: 100dvh;
+    position: relative;
+    background: var(--bg);
+  }
+
+  @media (min-width: 640px) {
+    .app-shell {
+      border-inline: 1px solid var(--separator);
+      box-shadow: 0 0 80px var(--shadow-color);
+    }
+  }
+
+  .scroll-area {
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabbar-space {
+    padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 28px);
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 46px;
+    border-radius: var(--radius-field);
+    background: var(--field-bg);
+    border: 1px solid transparent;
+    padding: 0.65rem 0.85rem;
+    color: var(--label);
+    font-size: 1rem;
+    transition:
+      border-color 160ms var(--ease-ios),
+      background-color 160ms var(--ease-ios);
+  }
+
+  .field-input::placeholder {
+    color: var(--tertiary-label);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  .field-input:disabled {
+    opacity: 0.5;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .safe-grid {
+    padding-inline: max(16px, var(--safe-left)) max(16px, var(--safe-right));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .pb-safe {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .pt-safe {
+    padding-top: var(--safe-top);
+  }
+
+  .ms-auto {
+    margin-inline-start: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

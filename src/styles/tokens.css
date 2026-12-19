@@ -1,0 +1,113 @@
+/* ---------------------------------------------------------------------------
+   Clockwise design tokens
+   Apple-inspired, dark-mode first. All colors are semantic CSS variables so
+   themes and future custom accents can be swapped without touching components.
+--------------------------------------------------------------------------- */
+
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, system-ui,
+    sans-serif;
+  --font-numeric:
+    'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, system-ui,
+    sans-serif;
+
+  --radius-card: 20px;
+  --radius-card-sm: 16px;
+  --radius-button: 12px;
+  --radius-field: 12px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --tabbar-height: 56px;
+  --header-height: 44px;
+
+  /* iOS system palette — dark values are the default. */
+  --accent: #0a84ff;
+  --accent-contrast: #ffffff;
+  --green: #30d158;
+  --orange: #ff9f0a;
+  --red: #ff453a;
+  --purple: #bf5af2;
+  --yellow: #ffd60a;
+  --gray: #8e8e93;
+  --teal: #64d2ff;
+  --indigo: #5e5ce6;
+
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --green-soft: rgba(48, 209, 88, 0.16);
+  --orange-soft: rgba(255, 159, 10, 0.16);
+  --red-soft: rgba(255, 69, 58, 0.16);
+  --purple-soft: rgba(191, 90, 242, 0.16);
+  --yellow-soft: rgba(255, 214, 10, 0.16);
+  --gray-soft: rgba(142, 142, 147, 0.16);
+
+  --glass-blur: saturate(180%) blur(22px);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0b0f;
+  --bg-elevated: #131318;
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --surface-3: #3a3a3c;
+  --surface-glass: rgba(22, 22, 26, 0.72);
+  --header-glass: rgba(11, 11, 15, 0.72);
+  --label: #f5f5f7;
+  --secondary-label: rgba(235, 235, 245, 0.64);
+  --tertiary-label: rgba(235, 235, 245, 0.38);
+  --separator: rgba(255, 255, 255, 0.09);
+  --separator-strong: rgba(255, 255, 255, 0.16);
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill-2: rgba(120, 120, 128, 0.16);
+  --field-bg: rgba(118, 118, 128, 0.18);
+  --overlay: rgba(0, 0, 0, 0.58);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --ring-track: rgba(255, 255, 255, 0.08);
+  --focus-ring: rgba(10, 132, 255, 0.65);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2f2f7;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f2f7;
+  --surface-3: #e5e5ea;
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --header-glass: rgba(242, 242, 247, 0.78);
+  --label: #1c1c1e;
+  --secondary-label: rgba(60, 60, 67, 0.6);
+  --tertiary-label: rgba(60, 60, 67, 0.3);
+  --separator: rgba(60, 60, 67, 0.12);
+  --separator-strong: rgba(60, 60, 67, 0.2);
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --field-bg: rgba(118, 118, 128, 0.12);
+  --overlay: rgba(0, 0, 0, 0.32);
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --ring-track: rgba(0, 0, 0, 0.08);
+  --focus-ring: rgba(0, 122, 255, 0.5);
+
+  --accent: #007aff;
+  --green: #248a3d;
+  --orange: #c93400;
+  --red: #d70015;
+  --purple: #8944ab;
+  --yellow: #a05a00;
+  --gray: #6c6c70;
+
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --green-soft: rgba(52, 199, 89, 0.16);
+  --orange-soft: rgba(255, 149, 0, 0.16);
+  --red-soft: rgba(255, 59, 48, 0.12);
+  --purple-soft: rgba(175, 82, 222, 0.14);
+  --yellow-soft: rgba(255, 204, 0, 0.2);
+  --gray-soft: rgba(142, 142, 147, 0.16);
+}
