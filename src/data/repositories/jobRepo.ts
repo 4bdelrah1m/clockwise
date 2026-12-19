@@ -35,9 +35,9 @@ function newJobId(): string {
 }
 
 function assertUniqueName(jobs: Job[], name: string, exceptId?: string): void {
-  const needle = name.trim().toLowerCase();
-  if (jobs.some((job) => job.id !== exceptId && job.name.trim().toLowerCase() === needle)) {
-    throw new JobValidationError('duplicate', `A job named "${name.trim()}" already exists`);
+  const needle = name.toLowerCase();
+  if (jobs.some((job) => job.id !== exceptId && job.name.toLowerCase() === needle)) {
+    throw new JobValidationError('duplicate', `A job named "${name}" already exists`);
   }
 }
 
@@ -76,8 +76,8 @@ export async function countDayRecordsByJob(): Promise<Record<string, number>> {
  * days resolve too.
  */
 export async function createJob(input: CreateJobInput): Promise<Job> {
-  const name = input.name.trim();
-  if (!name) throw new JobValidationError('nameRequired', 'Job name is required');
+  const name = input.name;
+  if (!name || name.trim().length === 0) throw new JobValidationError('nameRequired', 'Job name is required');
   const now = new Date().toISOString();
   const draft = parseWith(
     jobSchema,
@@ -114,8 +114,8 @@ export async function createJob(input: CreateJobInput): Promise<Job> {
 }
 
 export async function renameJob(id: string, rawName: string): Promise<Job> {
-  const name = rawName.trim();
-  if (!name) throw new JobValidationError('nameRequired', 'Job name is required');
+  const name = rawName;
+  if (!name || name.trim().length === 0) throw new JobValidationError('nameRequired', 'Job name is required');
   return db.transaction('rw', db.jobs, async () => {
     const existing = await db.jobs.get(id);
     if (!existing) throw new JobValidationError('notFound', 'Job not found');

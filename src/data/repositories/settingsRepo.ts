@@ -23,6 +23,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   activeMode: 'remote',
   activeJobId: 'remote',
   schemaVersion: 2,
+  fullName: '',
+  profileImage: null,
 };
 
 /** Read the singleton settings row without creating it (safe inside liveQuery). */

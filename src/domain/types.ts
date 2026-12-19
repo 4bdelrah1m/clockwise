@@ -121,6 +121,10 @@ export interface AppSettings extends SharedConfig {
   /** Last selected job id, used as the default when the Today screen opens. */
   activeJobId: string;
   schemaVersion: number;
+  /** User's full name displayed on the dashboard/profile. */
+  fullName: string;
+  /** URL or path to user's profile image. */
+  profileImage: string | null;
 }
 
 export interface Holiday {

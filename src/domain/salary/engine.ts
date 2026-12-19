@@ -509,6 +509,18 @@ export function calculateDay(ctx: DayContext): DayCalcResult {
         )} — ${trimNumber(values.overtimeMultiplier)} × hourly rate`,
         meta: { overtimeMinutes, multiplier: values.overtimeMultiplier },
       });
+    } else if (values && values.overtimeEnabled && overtimeMinutes > 0 && values.requiredHours === 0) {
+      // When requiredHours is 0, use default 8-hour day for rate calculation
+      const hourlyRate = dailyRate / 8;
+      const raw = hourlyRate * values.overtimeMultiplier * (overtimeMinutes / 60);
+      addLine(raw, {
+        id: `${date}:overtime`,
+        category: 'overtime',
+        kind: 'addition',
+        label: 'Overtime',
+        reason: `${durationLabel(overtimeMinutes)} beyond required hours — ${trimNumber(values.overtimeMultiplier)} × hourly rate`,
+        meta: { overtimeMinutes, multiplier: values.overtimeMultiplier },
+      });
     }
 
     // Daily allowance for attended working days in this mode.

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useSettings } from '../../data/hooks';
+import { updateSettings } from '../../data/repositories/settingsRepo';
 import { getDataStats } from '../../data/backup';
 import { useUIStore } from '../../store/ui';
 import { useSecurityStore } from '../../store/security';
@@ -9,7 +10,7 @@ import { PageHeader, IconButton } from '../../components/ui/PageHeader';
 import { ListGroup, ListRow, ListSectionLabel } from '../../components/ui/ListGroup';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
-import { ShieldCheck, Lock, DatabaseBackup, SunMoon, Languages, House, CalendarDays, CalendarClock } from 'lucide-react';
+import { ShieldCheck, Lock, DatabaseBackup, SunMoon, Languages, House, CalendarDays, CalendarClock, User } from 'lucide-react';
 
 export function AdminHome() {
   const navigate = useNavigate();
@@ -128,6 +129,25 @@ export function AdminHome() {
             />
           </ListGroup>
         </section>
+
+        {settings && (
+          <section>
+            <ListGroup ariaLabel="Profile">
+              <ListRow
+                icon={<User />}
+                iconTone="accent"
+                title="Profile Name"
+                subtitle={settings.fullName || 'No name set'}
+                onClick={() => {
+                  const newName = prompt('Enter your name', settings.fullName || '');
+                  if (newName !== null && newName.trim()) {
+                    void updateSettings({ fullName: newName.trim() });
+                  }
+                }}
+              />
+            </ListGroup>
+          </section>
+        )}
 
         <footer className="space-y-1 pb-2 text-center">
           <p className="text-[12px] text-[var(--tertiary-label)]">

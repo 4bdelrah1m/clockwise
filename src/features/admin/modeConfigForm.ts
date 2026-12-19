@@ -138,7 +138,7 @@ export function validateModeDraft(
   if (!TIME_RE.test(draft.endTime)) errors.endTime = 'admin.config.err.endTime';
 
   const requiredHours = toNumber(draft.requiredHours);
-  if (!Number.isFinite(requiredHours) || requiredHours <= 0 || requiredHours > 24) {
+  if (!Number.isFinite(requiredHours) || requiredHours < 0 || requiredHours > 24) {
     errors.requiredHours = 'admin.config.err.hours';
   }
 

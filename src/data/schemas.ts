@@ -82,7 +82,7 @@ export const geofenceSchema: z.ZodType<GeofenceConfig> = z.object({
 export const modeConfigValuesSchema: z.ZodType<ModeConfigValues> = z.object({
   startTime: timeString,
   endTime: timeString,
-  requiredHours: positive.max(24),
+  requiredHours: z.number().int().min(0).max(24),
   graceMinutes: intNonNegative.max(720),
   latePenalty: penaltyRuleSchema,
   earlyLeavePenalty: penaltyRuleSchema,
@@ -99,8 +99,8 @@ export const modeConfigValuesSchema: z.ZodType<ModeConfigValues> = z.object({
 });
 
 export const jobSchema: z.ZodType<Job> = z.object({
-  id: z.string().trim().min(1).max(64),
-  name: z.string().trim().min(1).max(60),
+  id: z.string().min(1).max(64),
+  name: z.string().min(1).max(60),
   mode: z.enum(['remote', 'onsite']),
   createdAt: z.string().min(1),
 });
@@ -167,6 +167,8 @@ const appSettingsBaseFields = {
   onboardingComplete: z.boolean(),
   activeMode: z.enum(['remote', 'onsite']),
   schemaVersion: z.number().int().min(1),
+  fullName: z.string().min(1).max(100),
+  profileImage: z.string().nullable(),
 };
 
 const appSettingsV1Schema: z.ZodType<AppSettingsV1> = z.object(appSettingsBaseFields);

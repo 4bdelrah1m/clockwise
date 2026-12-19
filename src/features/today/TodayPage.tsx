@@ -536,6 +536,15 @@ export function TodayPage() {
     <>
       <PageHeader title={t(greetingKey(now.getHours()))} subtitle={formatDateKey(today, dateFormat)} />
 
+      {/* Profile display */}
+      {settings?.fullName && (
+        <div className="flex items-center gap-2 px-4 mb-3">
+          <span className="text-[13px] font-medium text-label">
+            {t('today.as', { name: settings.fullName })}
+          </span>
+        </div>
+      )}
+
       <div className="space-y-4 px-4">
         {/* Job switch */}
         <section aria-label={t('today.job')} className="space-y-2">

@@ -19,6 +19,7 @@ export function JobsPage() {
   const [newJobName, setNewJobName] = useState('');
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameNewName, setRenameNewName] = useState('');
+  // Track if the user has typed a space (to enable space-containing names)
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [showNewJobSheet, setShowNewJobSheet] = useState(false);
   const [showRenameSheet, setShowRenameSheet] = useState(false);
@@ -108,7 +109,7 @@ export function JobsPage() {
               <label>{t('admin.jobs.name')}:</label>
               <input
                 value={newJobName}
-                onChange={(e) => setNewJobName(e.target.value.trim())}
+                onChange={(e) => setNewJobName(e.target.value)}
                 maxLength={60}
                 className="mt-1 block w-full rounded-md border border-[var(--fill-2)] px-3 py-2 text-[13px] shadow-sm focus:border-accent focus:outline-none"
                 placeholder={t('admin.jobs.namePlaceholder')}
@@ -207,7 +208,7 @@ export function JobsPage() {
               <label>{t('admin.jobs.name')}:</label>
               <input
                 value={renameNewName}
-                onChange={(e) => setRenameNewName(e.target.value.trim())}
+                onChange={(e) => setRenameNewName(e.target.value)}
                 maxLength={60}
                 className="mt-1 block w-full rounded-md border border-[var(--fill-2)] px-3 py-2 text-[13px] shadow-sm focus:border-accent focus:outline-none"
                 placeholder={t('admin.jobs.namePlaceholder')}
